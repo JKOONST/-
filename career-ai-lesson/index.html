@@ -1,0 +1,858 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI와 그리는 나의 미래</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gaegu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1d2433; --sub:#5a6478; --line:#cfd6e2; --soft:#f3f6fa;
+  --main:#1f6f8b; --main-soft:#e3f1f6; --accent:#f08a24; --accent-soft:#fff1e2;
+  --green:#2e8b57; --green-soft:#e6f4ec; --violet:#6c4fb3; --violet-soft:#efeafb;
+  --paper:#ffffff; --bg:#e9edf2;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){ --bg:#1b1f27; }
+}
+:root[data-theme="dark"]{ --bg:#1b1f27; }
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{background:var(--bg);font-family:"Noto Sans KR",sans-serif;color:var(--ink);font-size:10.5pt;line-height:1.6;word-break:keep-all}
+.page{width:210mm;height:297mm;margin:10mm auto;background:var(--paper);padding:15mm 16mm 14mm;position:relative;overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.12);page-break-after:always;break-after:page}
+.page:last-child{page-break-after:auto}
+@page{size:A4;margin:0}
+@media print{body{background:#fff}.page{margin:0;box-shadow:none}}
+@media screen and (max-width:820px){.page{width:100%;height:auto;min-height:0;margin:8px 0;padding:16px}}
+.folio{position:absolute;bottom:7mm;left:16mm;right:16mm;display:flex;justify-content:space-between;font-size:8pt;color:var(--sub);border-top:1px solid var(--line);padding-top:2mm}
+h1,h2,h3,h4{margin:0;line-height:1.3}
+h2.sec{font-size:17pt;font-weight:900;color:var(--main);margin-bottom:5mm;display:flex;align-items:center;gap:3mm}
+h2.sec .num{background:var(--main);color:#fff;border-radius:6px;font-size:11pt;padding:1mm 3mm}
+h3{font-size:12pt;font-weight:700;margin:5mm 0 2mm;color:var(--ink);border-left:4px solid var(--accent);padding-left:2.5mm}
+p{margin:0 0 2mm}
+.small{font-size:9pt;color:var(--sub)}
+table{border-collapse:collapse;width:100%;font-size:9.3pt}
+th,td{border:1px solid var(--line);padding:1.6mm 2mm;vertical-align:top;text-align:left}
+th{background:var(--main-soft);font-weight:700;text-align:center;vertical-align:middle}
+td.c{text-align:center;vertical-align:middle}
+ul{margin:0;padding-left:5mm}
+li{margin-bottom:.6mm}
+.box{border:1.5px solid var(--line);border-radius:8px;padding:3mm 4mm;margin:2mm 0}
+.box.main{border-color:var(--main);background:var(--main-soft)}
+.box.acc{border-color:var(--accent);background:var(--accent-soft)}
+.box.grn{border-color:var(--green);background:var(--green-soft)}
+.box.vio{border-color:var(--violet);background:var(--violet-soft)}
+.tag{display:inline-block;font-size:8pt;font-weight:700;border-radius:20px;padding:.3mm 2.5mm;margin-right:1mm;color:#fff;background:var(--main)}
+.tag.acc{background:var(--accent)}.tag.grn{background:var(--green)}.tag.vio{background:var(--violet)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:4mm}
+.grid3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3mm}
+.write{border-bottom:1px dashed #9aa5b8;height:8mm}
+.writebox{border:1.5px dashed #9aa5b8;border-radius:6px;min-height:20mm;padding:2mm;font-size:9pt;color:var(--sub)}
+.ws-head{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:3px solid var(--main);padding-bottom:2mm;margin-bottom:4mm}
+.ws-head h2{font-size:16pt;font-weight:900;color:var(--main)}
+.ws-head .who{font-size:9.5pt;color:var(--sub)}
+.ws-head .who span{display:inline-block;border-bottom:1px solid var(--ink);width:22mm;margin:0 1mm}
+.chat{display:flex;flex-direction:column;gap:1.4mm;font-size:8.9pt}
+.msg{max-width:84%;padding:2mm 3mm;border-radius:10px;line-height:1.55}
+.msg.me{align-self:flex-end;background:var(--accent-soft);border:1px solid #f5c58f;border-bottom-right-radius:2px}
+.msg.ai{align-self:flex-start;background:var(--main-soft);border:1px solid #a9d3e2;border-bottom-left-radius:2px}
+.msg b.who{display:block;font-size:8pt;color:var(--sub);margin-bottom:.5mm}
+.stamp{display:inline-flex;align-items:center;justify-content:center;width:13mm;height:13mm;border:2px dashed var(--accent);border-radius:50%;font-size:7.5pt;color:var(--accent);font-weight:700;text-align:center;line-height:1.1}
+.step{display:flex;gap:3mm;align-items:flex-start;margin-bottom:2.5mm}
+.step .n{flex:0 0 8mm;height:8mm;border-radius:50%;background:var(--main);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center}
+.comic{display:grid;grid-template-columns:1fr 1fr;gap:3mm}
+.comic svg{width:100%;height:auto;border:2.5px solid var(--ink);border-radius:4px;background:#fff;display:block}
+.panel-cap{font-size:8.5pt;color:var(--sub);text-align:center;margin-top:1mm}
+.slide{border:1px solid var(--line);border-radius:4px;aspect-ratio:16/9;padding:2.2mm 2.8mm;font-size:7pt;line-height:1.35;background:#fff;position:relative;overflow:hidden}
+.slide .st{font-weight:900;font-size:8.6pt;color:var(--main);margin-bottom:1mm}
+.slide .sn{position:absolute;right:2mm;bottom:1mm;font-size:6.5pt;color:var(--sub)}
+.slide.dark{background:var(--main);color:#fff}.slide.dark .st{color:#fff}.slide.dark .sn{color:#d8eef5}
+.cover{background:linear-gradient(160deg,#1f6f8b 0%,#164f66 55%,#0f3a4c 100%);color:#fff;padding:22mm 20mm}
+.cover .kicker{font-size:11pt;letter-spacing:.3em;opacity:.85}
+.cover h1{font-size:30pt;font-weight:900;margin:6mm 0 4mm;line-height:1.25}
+.cover .subt{font-size:13pt;opacity:.95}
+.cover .meta{position:absolute;left:20mm;right:20mm;bottom:22mm;font-size:10pt;border-top:1px solid rgba(255,255,255,.4);padding-top:4mm;display:flex;justify-content:space-between}
+.hand{font-family:"Gaegu",cursive}
+.toc li{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:1.2mm 0;list-style:none}
+.toc{padding:0}
+.check td:first-child{width:8mm;text-align:center}
+.lvl{border-radius:8px;padding:3mm;border:1.5px solid}
+.lvl h4{font-size:10.5pt;margin-bottom:1mm}
+.lvl.b{border-color:var(--green);background:var(--green-soft)}
+.lvl.a{border-color:var(--accent);background:var(--accent-soft)}
+.lvl.d{border-color:var(--violet);background:var(--violet-soft)}
+.replace{border:2px dashed var(--accent);border-radius:8px;padding:2mm 3mm;background:#fffaf3;font-size:9pt}
+</style>
+</head>
+<body>
+
+<!-- 재사용 캐릭터 (원본 창작 그림) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- 하늘(학생) 몸 -->
+    <symbol id="kid-body" viewBox="0 0 100 160">
+      <path d="M22 160 L26 104 Q50 92 74 104 L78 160 Z" fill="#2f4a7a"/>
+      <path d="M42 100 L50 116 L58 100 Z" fill="#fff"/>
+      <path d="M48 104 L50 122 L52 104 Z" fill="#d9534f"/>
+      <rect x="44" y="86" width="12" height="12" fill="#ffd9b8"/>
+      <circle cx="50" cy="52" r="34" fill="#ffd9b8" stroke="#1d2433" stroke-width="2"/>
+      <path d="M16 50 Q14 14 50 14 Q88 14 85 52 Q78 34 62 30 Q50 40 30 36 Q22 40 16 50 Z" fill="#2b2b2b"/>
+      <circle cx="80" cy="30" r="8" fill="#2b2b2b"/>
+      <circle cx="24" cy="62" r="5" fill="#ffb3a7" opacity=".7"/>
+      <circle cx="76" cy="62" r="5" fill="#ffb3a7" opacity=".7"/>
+    </symbol>
+    <symbol id="face-worry" viewBox="0 0 100 160">
+      <path d="M33 47 L43 50" stroke="#1d2433" stroke-width="2.5" stroke-linecap="round"/>
+      <path d="M67 47 L57 50" stroke="#1d2433" stroke-width="2.5" stroke-linecap="round"/>
+      <circle cx="39" cy="57" r="3.5" fill="#1d2433"/><circle cx="61" cy="57" r="3.5" fill="#1d2433"/>
+      <path d="M42 74 Q50 69 58 74" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="face-happy" viewBox="0 0 100 160">
+      <path d="M34 56 Q39 51 44 56" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M56 56 Q61 51 66 56" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M40 68 Q50 80 60 68 Z" fill="#c0392b" stroke="#1d2433" stroke-width="2"/>
+    </symbol>
+    <symbol id="face-curious" viewBox="0 0 100 160">
+      <circle cx="39" cy="56" r="4" fill="#1d2433"/><circle cx="61" cy="56" r="4" fill="#1d2433"/>
+      <circle cx="40.5" cy="54.5" r="1.3" fill="#fff"/><circle cx="62.5" cy="54.5" r="1.3" fill="#fff"/>
+      <ellipse cx="50" cy="72" rx="4" ry="5" fill="#c0392b" stroke="#1d2433" stroke-width="1.8"/>
+    </symbol>
+    <!-- 성인 하늘 (앞치마) -->
+    <symbol id="adult-body" viewBox="0 0 100 170">
+      <path d="M18 170 L22 108 Q50 96 78 108 L82 170 Z" fill="#6c8fbf"/>
+      <path d="M32 112 L68 112 L72 170 L28 170 Z" fill="#f4e2c8" stroke="#b08a5a" stroke-width="1.5"/>
+      <rect x="44" y="88" width="12" height="14" fill="#ffd9b8"/>
+      <circle cx="50" cy="52" r="34" fill="#ffd9b8" stroke="#1d2433" stroke-width="2"/>
+      <path d="M15 58 Q10 12 50 12 Q92 12 86 60 Q84 34 64 28 Q46 38 26 34 Q18 44 15 58 Z" fill="#2b2b2b"/>
+      <path d="M15 58 Q12 86 22 96 L26 60 Z" fill="#2b2b2b"/>
+      <path d="M86 58 Q90 86 78 96 L74 60 Z" fill="#2b2b2b"/>
+      <circle cx="24" cy="64" r="5" fill="#ffb3a7" opacity=".7"/><circle cx="76" cy="64" r="5" fill="#ffb3a7" opacity=".7"/>
+    </symbol>
+    <!-- 마주봇 (AI 에이전트, 원본 창작 캐릭터) -->
+    <symbol id="bot" viewBox="0 0 100 130">
+      <line x1="50" y1="6" x2="50" y2="20" stroke="#1d2433" stroke-width="2.5"/>
+      <circle cx="50" cy="6" r="5" fill="#f08a24" stroke="#1d2433" stroke-width="2"/>
+      <rect x="14" y="20" width="72" height="58" rx="18" fill="#3aa6c4" stroke="#1d2433" stroke-width="2.5"/>
+      <rect x="24" y="30" width="52" height="38" rx="10" fill="#e9fbff" stroke="#1d2433" stroke-width="1.5"/>
+      <path d="M34 48 Q39 42 44 48" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M56 48 Q61 42 66 48" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M42 56 Q50 63 58 56" stroke="#1d2433" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <rect x="8" y="40" width="7" height="18" rx="3" fill="#f08a24" stroke="#1d2433" stroke-width="1.5"/>
+      <rect x="85" y="40" width="7" height="18" rx="3" fill="#f08a24" stroke="#1d2433" stroke-width="1.5"/>
+      <rect x="28" y="82" width="44" height="36" rx="10" fill="#3aa6c4" stroke="#1d2433" stroke-width="2.5"/>
+      <circle cx="50" cy="100" r="7" fill="#fff" stroke="#1d2433" stroke-width="1.5"/>
+      <path d="M46 100 L49 103 L55 97" stroke="#2e8b57" stroke-width="2" fill="none"/>
+      <path d="M28 92 Q14 98 16 112" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <path d="M72 92 Q86 86 88 74" stroke="#1d2433" stroke-width="3" fill="none" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<!-- ============ 1. 표지 ============ -->
+<section class="page cover">
+  <div class="kicker">2026 충남 AI·SW교육 장학자료 · 진로 융합</div>
+  <h1>마주온 AI 에이전트와<br>함께 그리는 나의 미래</h1>
+  <div class="subt">AI 진로 설계 대화 × 나의 진로 4컷 만화 만들기 (2차시)</div>
+  <div style="margin-top:10mm;display:flex;gap:2mm;flex-wrap:wrap">
+    <span class="tag acc">중학교 2~3학년</span><span class="tag acc">창체(진로활동)</span><span class="tag acc">정보</span><span class="tag acc">미술</span><span class="tag acc">국어</span>
+  </div>
+  <svg viewBox="0 0 420 230" style="width:150mm;margin:14mm auto 0;display:block">
+    <path d="M10 200 Q120 120 210 150 T410 60" stroke="#f08a24" stroke-width="5" fill="none" stroke-dasharray="10 8"/>
+    <circle cx="410" cy="60" r="10" fill="#f08a24"/>
+    <text x="345" y="38" fill="#fff" font-size="16" font-weight="700" font-family="Noto Sans KR">나의 꿈</text>
+    <use href="#kid-body" x="40" y="70" width="90" height="144"/>
+    <use href="#face-happy" x="40" y="70" width="90" height="144"/>
+    <use href="#bot" x="150" y="96" width="80" height="104"/>
+    <rect x="235" y="90" width="150" height="48" rx="12" fill="#fff"/>
+    <path d="M240 128 L226 146 L254 134 Z" fill="#fff"/>
+    <text x="250" y="112" font-size="13" font-family="Noto Sans KR" fill="#1d2433">같이 길을 찾아볼까?</text>
+    <text x="250" y="129" font-size="11" font-family="Noto Sans KR" fill="#5a6478">길은 네가 걷는 거야!</text>
+  </svg>
+  <div class="meta"><span>개발: ○○중학교 교사 ○○○</span><span>주제별 2차시 · 기초 1 + 활용 1(기본·응용·심화)</span></div>
+</section>
+
+<!-- ============ 2. 목차 & 개발 의도 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">00</span>목차와 개발 의도</h2>
+  <div class="grid2">
+    <div>
+      <h3 style="margin-top:0">목차</h3>
+      <ul class="toc">
+        <li><span>Ⅰ. 개발 개요 · 개발 방향 대응표</span><span>2</span></li>
+        <li><span>Ⅱ. 내용체계·교과 융합·학교급 연계</span><span>3</span></li>
+        <li><span>Ⅲ. 수업 흐름 한눈에 보기</span><span>4</span></li>
+        <li><span>Ⅳ. 1차시 교수·학습 지도안</span><span>5–6</span></li>
+        <li><span>Ⅴ. 2차시 교수·학습 지도안 · 평가</span><span>7–8</span></li>
+        <li><span>Ⅵ. 교사 시연 대화 · 프롬프트 카드</span><span>9–10</span></li>
+        <li><span>Ⅶ. 학생 활동지 1-1 ~ 2-2</span><span>11–15</span></li>
+        <li><span>Ⅷ. AI 윤리·저작권 체크 · 성찰</span><span>16</span></li>
+        <li><span>Ⅸ. 수업 PPT 구성안 · 참고자료</span><span>17</span></li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="margin-top:0">왜 이 수업인가?</h3>
+      <p>중학생 상당수는 “꿈이 뭐냐”는 질문에 쉽게 답하지 못합니다. 막연한 질문 대신 <b>AI 에이전트와 대화</b>하며 흥미·강점·가치를 하나씩 꺼내 보면, 학생은 <b>자기 이해 → 직업 탐색 → 실천 계획</b>을 스스로 구조화하는 경험을 합니다.</p>
+      <p>그리고 그 결과를 <b>‘나의 진로 4컷 만화’</b>로 표현하면, 글쓰기를 어려워하는 학생도 끝까지 완성하는 <b>성공 경험</b>을 얻습니다.</p>
+      <div class="box acc" style="margin-top:3mm"><b>핵심 메시지</b><br><span class="hand" style="font-size:15pt">“AI는 지도를 그려 주고, 길은 내가 걷는다.”</span></div>
+    </div>
+  </div>
+  <h3>학습 목표</h3>
+  <table>
+    <tr><th style="width:18%">차시</th><th>목표</th></tr>
+    <tr><td class="c">1차시<br><span class="small">기초</span></td><td>① AI 에이전트가 무엇이고 일반 검색과 어떻게 다른지 설명할 수 있다.<br>② 단계별 프롬프트로 AI와 대화하여 나의 흥미·강점·가치를 정리하고, AI의 직업 추천을 <b>사실 확인</b>할 수 있다.</td></tr>
+    <tr><td class="c">2차시<br><span class="small">활용</span></td><td>① 나의 진로 로드맵을 기승전결이 있는 4컷 만화로 표현할 수 있다.<br>② 생성형 AI 산출물의 저작권·개인정보·출처 표기 원칙을 지키며 작품을 공유할 수 있다.</td></tr>
+  </table>
+  <h3>길러지는 역량 — 문제해결능력 = 사고력 + 문제처리능력</h3>
+  <div class="grid2">
+    <div class="box main"><b>사고력</b><ul><li>자기 성찰적 사고: 내 흥미·강점·가치를 언어화</li><li>비판적 사고: AI 추천의 근거·사실 여부 검증</li><li>창의적 사고: 로드맵을 이야기 구조로 재구성</li></ul></div>
+    <div class="box grn"><b>문제처리능력</b><ul><li>문제 정의: “나는 무엇을 원하는가?”</li><li>분해·단계화: 장기 목표 → 고교·중학 단계 행동</li><li>도구 선택·실행: 프롬프트 설계, 만화 제작 도구 선택</li></ul></div>
+  </div>
+  <div class="folio"><span>마주온 AI 에이전트와 함께 그리는 나의 미래</span><span>1</span></div>
+</section>
+
+<!-- ============ 3. 개발 방향 대응표 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅰ</span>개발 개요 · 개발 방향 대응표</h2>
+  <p>장학자료 개발 지침(가~차)에 이 자료가 어떻게 대응하는지 정리했습니다.</p>
+  <table>
+    <tr><th style="width:7%">항목</th><th style="width:30%">개발 지침</th><th>이 자료의 반영 내용</th></tr>
+    <tr><td class="c">가</td><td>성공감 · 문제해결능력 향상</td><td>단계별 ‘미션 도장’, 누구나 완성 가능한 4컷 틀 제공, 갤러리 워크 칭찬 스티커. 자기 분석→검증→계획의 문제해결 절차 내재화</td></tr>
+    <tr><td class="c">나</td><td>교과·창체 융합 프로그램</td><td>창체(진로활동)를 중심으로 정보(AI 활용), 미술(만화 표현), 국어(대화·서사 구성) 융합</td></tr>
+    <tr><td class="c">다</td><td>AI 이해·윤리·활용·기초코딩</td><td>이해(AI 에이전트 개념), 활용(프롬프트·이미지 생성), 윤리(개인정보·할루시네이션·저작권). 심화에서 ‘프롬프트 = 명령어 설계’로 알고리즘적 사고 연결</td></tr>
+    <tr><td class="c">라</td><td>최신 트렌드 교구·내용</td><td>‘AI 에이전트’(목표를 받아 여러 단계를 스스로 이어가는 AI), 생성형 이미지, AI 음성(클로바더빙) — 충남 교육 플랫폼 <b>마주온</b> 안에서 원스톱 활용</td></tr>
+    <tr><td class="c">마</td><td>지도안·활동지·PPT</td><td>차시별 지도안 2종, 학생 활동지 5쪽, 프롬프트 카드, 평가 루브릭, PPT 12장 구성안</td></tr>
+    <tr><td class="c">바</td><td>주제별 2차시</td><td>1차시(45분) + 2차시(45분)</td></tr>
+    <tr><td class="c">사</td><td>기초 1 + 활용 1(기본·응용·심화)</td><td>1차시 기초: AI 진로 대화 / 2차시 활용: 기본(손그림 4컷)·응용(AI 이미지 4컷)·심화(AI 더빙 무빙툰)</td></tr>
+    <tr><td class="c">아</td><td>학교급 연계</td><td>초(꿈 그림책) → <b>중(본 수업)</b> → 고(고교학점제 과목 선택 로드맵) 연계 활동 제시 (p.3)</td></tr>
+    <tr><td class="c">자</td><td>충남형 내용체계 참고</td><td>AI의 이해 / AI 원리와 활용 / AI의 사회적 영향 3영역에 대응 (p.3)</td></tr>
+    <tr><td class="c">차</td><td>저작권 준수</td><td>캐릭터·삽화는 개발자 자체 제작. 학생 산출물 AI 생성 표기, 이용약관·연령 기준 확인 안내 (p.16–17)</td></tr>
+  </table>
+  <h3>교구 및 환경</h3>
+  <table>
+    <tr><th style="width:24%">구분</th><th>내용</th></tr>
+    <tr><td class="c">플랫폼</td><td><b>마주온(ai.cne.go.kr)</b> 학생 계정 — AI 에이전트(생성형 AI 대화), 미리캔버스, 클로바더빙, 보드/톡 (메뉴 명칭은 플랫폼 업데이트에 따라 다를 수 있음)</td></tr>
+    <tr><td class="c">기기</td><td>1인 1기기(크롬북·태블릿), 전자칠판, 학생용 펜(태블릿 손그림 시)</td></tr>
+    <tr><td class="c">인쇄물</td><td>활동지 1-1~2-2, 프롬프트 카드(모둠당 1세트), 칭찬 스티커</td></tr>
+  </table>
+  <div class="box acc small" style="margin-top:3mm">⚠ 생성형 AI는 서비스마다 이용 연령·보호자 동의 기준이 다릅니다. 교육용 플랫폼(마주온) 안의 도구를 우선 사용하고, 외부 서비스를 쓸 때는 학교 정책과 약관을 먼저 확인하세요.</div>
+  <div class="folio"><span>Ⅰ. 개발 개요</span><span>2</span></div>
+</section>
+
+<!-- ============ 4. 내용체계 & 학교급 연계 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅱ</span>내용체계 · 교과 융합 · 학교급 연계</h2>
+  <h3 style="margin-top:0">충남형 초·중등 인공지능교육 내용체계 연계</h3>
+  <table>
+    <tr><th style="width:20%">영역</th><th style="width:28%">핵심 내용(중학교)</th><th>본 수업에서의 학습 요소</th><th style="width:10%">차시</th></tr>
+    <tr><td class="c">AI의 이해</td><td>AI와 사회, AI 에이전트의 특징</td><td>검색 vs AI 에이전트 비교, “AI는 확률로 다음 말을 고른다”는 원리를 쉬운 비유로 이해</td><td class="c">1</td></tr>
+    <tr><td class="c">AI 원리와 활용</td><td>생성형 AI 활용, 문제해결</td><td>역할·맥락·조건을 담은 프롬프트 설계, 대화 결과를 로드맵으로 구조화, 이미지·음성 생성 도구 활용</td><td class="c">1·2</td></tr>
+    <tr><td class="c">AI의 사회적 영향</td><td>AI 윤리, 디지털 시민성</td><td>개인정보 비입력, 할루시네이션 검증, 생성물 저작권·출처 표기, 편향(성별·직업 고정관념) 점검</td><td class="c">1·2</td></tr>
+  </table>
+  <p class="small">※ 영역 명칭은 국가 AI교육 내용기준 3영역 틀을 따랐으며, 최신 충남형 내용체계 문서의 세부 명칭에 맞춰 조정하여 사용하세요.</p>
+
+  <h3>교과 융합 맵</h3>
+  <svg viewBox="0 0 600 190" style="width:100%">
+    <circle cx="300" cy="95" r="58" fill="#1f6f8b"/>
+    <text x="300" y="88" text-anchor="middle" fill="#fff" font-size="15" font-weight="900" font-family="Noto Sans KR">창체 · 진로활동</text>
+    <text x="300" y="108" text-anchor="middle" fill="#d8eef5" font-size="11" font-family="Noto Sans KR">나를 알고 미래를 설계</text>
+    <g font-family="Noto Sans KR" font-size="11">
+      <line x1="245" y1="70" x2="150" y2="40" stroke="#9aa5b8" stroke-width="2"/>
+      <rect x="20" y="14" width="140" height="52" rx="10" fill="#e3f1f6" stroke="#1f6f8b"/>
+      <text x="90" y="36" text-anchor="middle" font-weight="700" fill="#1f6f8b">정보</text>
+      <text x="90" y="54" text-anchor="middle" fill="#1d2433">AI 에이전트·프롬프트</text>
+      <line x1="355" y1="70" x2="450" y2="40" stroke="#9aa5b8" stroke-width="2"/>
+      <rect x="440" y="14" width="140" height="52" rx="10" fill="#fff1e2" stroke="#f08a24"/>
+      <text x="510" y="36" text-anchor="middle" font-weight="700" fill="#c4650b">미술</text>
+      <text x="510" y="54" text-anchor="middle" fill="#1d2433">만화 구도·캐릭터</text>
+      <line x1="245" y1="120" x2="150" y2="150" stroke="#9aa5b8" stroke-width="2"/>
+      <rect x="20" y="124" width="140" height="52" rx="10" fill="#e6f4ec" stroke="#2e8b57"/>
+      <text x="90" y="146" text-anchor="middle" font-weight="700" fill="#2e8b57">국어</text>
+      <text x="90" y="164" text-anchor="middle" fill="#1d2433">대화하기·서사 구성</text>
+      <line x1="355" y1="120" x2="450" y2="150" stroke="#9aa5b8" stroke-width="2"/>
+      <rect x="440" y="124" width="140" height="52" rx="10" fill="#efeafb" stroke="#6c4fb3"/>
+      <text x="510" y="146" text-anchor="middle" font-weight="700" fill="#6c4fb3">도덕</text>
+      <text x="510" y="164" text-anchor="middle" fill="#1d2433">정보 윤리·자아 정체성</text>
+    </g>
+  </svg>
+
+  <h3>학교급 간 연계</h3>
+  <table>
+    <tr><th style="width:16%">학교급</th><th style="width:34%">연계 활동</th><th>AI 활용 수준</th></tr>
+    <tr><td class="c">초등 5~6</td><td>‘내가 좋아하는 것’ 그림책 만들기, 직업 카드 놀이</td><td>교사가 대신 AI에 질문하고 결과를 함께 읽기 (교사 주도 시연)</td></tr>
+    <tr style="background:#fff8ef"><td class="c"><b>중학교<br>(본 수업)</b></td><td><b>AI 에이전트 진로 대화 → 로드맵 → 4컷 만화</b></td><td>학생이 프롬프트를 설계하고 AI 답변을 검증 (교사 안내 하 학생 주도)</td></tr>
+    <tr><td class="c">고등 1</td><td>고교학점제 과목 선택 로드맵, 진로 포트폴리오</td><td>AI와 과목 조합 시뮬레이션, 대학·학과 정보는 공식 사이트에서 교차 검증 (학생 자율)</td></tr>
+  </table>
+  <div class="box grn small" style="margin-top:3mm"><b>진로연계학기 활용 팁</b> — 중3 2학기 진로연계학기에 운영하면, 2차시 산출물(로드맵)을 고1 진로 상담·과목 선택 자료로 이어서 활용할 수 있습니다.</div>
+  <div class="folio"><span>Ⅱ. 내용체계 · 융합 · 연계</span><span>3</span></div>
+</section>
+
+<!-- ============ 5. 수업 흐름 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅲ</span>수업 흐름 한눈에 보기</h2>
+  <svg viewBox="0 0 620 250" style="width:100%">
+    <g font-family="Noto Sans KR">
+      <rect x="0" y="0" width="300" height="250" rx="14" fill="#e3f1f6"/>
+      <text x="16" y="28" font-size="15" font-weight="900" fill="#1f6f8b">1차시 · 기초</text>
+      <text x="16" y="46" font-size="11" fill="#5a6478">AI 에이전트와 나의 진로 설계하기</text>
+      <g font-size="11.5" fill="#1d2433">
+        <rect x="16" y="60" width="268" height="34" rx="8" fill="#fff"/><text x="28" y="82">① 도입 · 검색 vs AI 에이전트 (5′)</text>
+        <rect x="16" y="102" width="268" height="34" rx="8" fill="#fff"/><text x="28" y="124">② 프롬프트 5단계 레시피 익히기 (8′)</text>
+        <rect x="16" y="144" width="268" height="34" rx="8" fill="#fff"/><text x="28" y="166">③ AI 인터뷰 → 직업 추천 → 검증 (22′)</text>
+        <rect x="16" y="186" width="268" height="34" rx="8" fill="#fff"/><text x="28" y="208">④ 진로 로드맵 완성 · 공유 (10′)</text>
+      </g>
+      <path d="M305 125 L320 125" stroke="#f08a24" stroke-width="4"/><path d="M318 117 L330 125 L318 133 Z" fill="#f08a24"/>
+      <rect x="336" y="0" width="284" height="250" rx="14" fill="#fff1e2"/>
+      <text x="352" y="28" font-size="15" font-weight="900" fill="#c4650b">2차시 · 활용</text>
+      <text x="352" y="46" font-size="11" fill="#5a6478">나의 진로 4컷 만화 만들기</text>
+      <g font-size="11.5" fill="#1d2433">
+        <rect x="352" y="60" width="252" height="34" rx="8" fill="#fff"/><text x="364" y="82">① 예시 만화 감상 · 콘티 짜기 (10′)</text>
+        <rect x="352" y="102" width="80" height="76" rx="8" fill="#e6f4ec"/><text x="392" y="132" text-anchor="middle" font-weight="700" fill="#2e8b57">기본</text><text x="392" y="152" text-anchor="middle" font-size="10">손그림 4컷</text>
+        <rect x="438" y="102" width="80" height="76" rx="8" fill="#fde3c7"/><text x="478" y="132" text-anchor="middle" font-weight="700" fill="#c4650b">응용</text><text x="478" y="152" text-anchor="middle" font-size="10">AI 이미지 4컷</text>
+        <rect x="524" y="102" width="80" height="76" rx="8" fill="#efeafb"/><text x="564" y="132" text-anchor="middle" font-weight="700" fill="#6c4fb3">심화</text><text x="564" y="152" text-anchor="middle" font-size="10">AI 더빙 무빙툰</text>
+        <rect x="352" y="186" width="252" height="34" rx="8" fill="#fff"/><text x="364" y="208">③ 갤러리 워크 · 윤리 체크 · 성찰 (10′)</text>
+      </g>
+      <text x="478" y="96" text-anchor="middle" font-size="10" fill="#5a6478">② 수준별 제작 (25′)</text>
+    </g>
+  </svg>
+  <h3>수준별(기본·응용·심화) 운영 방법</h3>
+  <div class="grid3">
+    <div class="lvl b"><h4>🌱 기본</h4><p class="small" style="color:var(--ink)">활동지 2-2 4컷 틀에 손그림 + 말풍선. 그림이 어려우면 <b>막대 인간·이모지</b>도 OK. “완성”이 목표.</p><p class="small"><b>대상</b>: 모든 학생 / 기기 미숙 학생</p></div>
+    <div class="lvl a"><h4>🔥 응용</h4><p class="small" style="color:var(--ink)">미리캔버스 등 마주온 연계 도구의 AI 이미지 기능으로 컷 배경·캐릭터 생성 → 말풍선 편집. <b>캐릭터 일관성 프롬프트</b> 사용.</p><p class="small"><b>대상</b>: 기본을 빨리 끝낸 학생</p></div>
+    <div class="lvl d"><h4>🚀 심화</h4><p class="small" style="color:var(--ink)">4컷을 이어 붙이고 클로바더빙 AI 음성으로 내레이션을 입혀 <b>30초 무빙툰</b> 제작 → 마주온 보드 공유.</p><p class="small"><b>대상</b>: 디지털 도구 능숙 학생·희망 모둠</p></div>
+  </div>
+  <div class="box main" style="margin-top:4mm">
+    <b>성공감을 높이는 장치</b>
+    <ul>
+      <li><b>미션 도장</b>: 활동지마다 4개의 도장 칸 — 작은 성공을 눈으로 확인</li>
+      <li><b>“막혔을 때 카드”</b>: 프롬프트 카드 뒷면의 힌트 문장으로 혼자서도 다음 단계 진행</li>
+      <li><b>갤러리 워크 칭찬 스티커</b>: ‘이야기가 좋아요 / 그림이 좋아요 / 꿈이 멋져요’ 3종</li>
+      <li><b>선택권</b>: 수준을 학생이 고르고, 언제든 이동 가능 (기본 → 응용 업그레이드)</li>
+    </ul>
+  </div>
+  <div class="folio"><span>Ⅲ. 수업 흐름</span><span>4</span></div>
+</section>
+
+<!-- ============ 6. 1차시 지도안 (1) ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅳ</span>1차시 교수·학습 지도안 <span class="tag grn" style="font-size:9pt">기초</span></h2>
+  <table>
+    <tr><th style="width:16%">단원(주제)</th><td colspan="3">마주온 AI 에이전트와 나의 진로 설계하기</td></tr>
+    <tr><th>대상</th><td style="width:30%">중학교 2~3학년</td><th style="width:16%">차시</th><td>1/2 (45분)</td></tr>
+    <tr><th>학습 목표</th><td colspan="3">AI 에이전트와 단계별로 대화하여 나의 흥미·강점·가치를 정리하고, AI의 직업 추천을 검증하여 진로 로드맵을 만들 수 있다.</td></tr>
+    <tr><th>교수·학습 모형</th><td colspan="3">문제해결학습 (문제 인식 → 탐색 → 해결 → 정리)</td></tr>
+  </table>
+  <table style="margin-top:3mm">
+    <tr><th style="width:11%">단계</th><th style="width:21%">학습 요소</th><th>교수·학습 활동</th><th style="width:9%">시간</th><th style="width:17%">자료(■) 유의점(※)</th></tr>
+    <tr>
+      <td class="c">도입</td>
+      <td>동기 유발<br>목표 확인</td>
+      <td><b>[질문]</b> “10년 뒤 나는 어디서 무엇을 하고 있을까?” 3초 안에 답하기 게임<br>
+        - 답하기 어려운 이유 이야기 나누기<br>
+        <b>[비교 시연]</b> 같은 질문을 ① 검색창 ② AI 에이전트에 입력<br>
+        - 검색: 링크 목록 / AI 에이전트: 되묻고, 정리하고, 다음 단계를 제안<br>
+        <b>[개념]</b> AI 에이전트 = <u>목표를 받아 여러 단계를 스스로 이어 가며 돕는 AI</u></td>
+      <td class="c">5′</td>
+      <td>■ PPT 2–4<br>■ 마주온 화면<br>※ 교사 시연 대화(p.9) 활용</td>
+    </tr>
+    <tr>
+      <td class="c">전개 1</td>
+      <td>프롬프트 설계</td>
+      <td><b>[프롬프트 5단계 레시피]</b> 카드로 익히기<br>
+        ① 역할 주기 ② 나의 상황 ③ 원하는 것 ④ 조건 ⑤ 되묻기 요청<br>
+        - 나쁜 예 “내 꿈 추천해줘” vs 좋은 예 비교 → 어떤 답이 더 쓸모 있을지 예측<br>
+        <b>[원리 한 줄]</b> AI는 앞 문장을 보고 <u>가장 그럴듯한 다음 말</u>을 고른다 → 맥락을 많이 줄수록 나에게 맞는 답</td>
+      <td class="c">8′</td>
+      <td>■ 프롬프트 카드(p.10)<br>※ 이름·학교·연락처 등 <b>개인정보 입력 금지</b> 약속</td>
+    </tr>
+    <tr>
+      <td class="c">전개 2</td>
+      <td>AI 인터뷰<br>직업 탐색<br>사실 검증</td>
+      <td><b>[활동지 1-1] 나를 알아보는 AI 인터뷰</b><br>
+        - AI에게 “나를 인터뷰해 줘. 한 번에 하나씩 질문해 줘.” 요청<br>
+        - 흥미·강점·가치 키워드를 활동지에 기록 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장1</span><br>
+        - AI에게 키워드를 바탕으로 직업 3개 + 이유 요청 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장2</span><br>
+        <b>[활동지 1-2 상단] AI 팩트체크</b><br>
+        - 추천 직업 1개를 골라 커리어넷·워크넷 등 공식 사이트에서 하는 일·필요 역량 확인<br>
+        - AI 설명과 다른 점 찾기 → “AI도 틀릴 수 있다” <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장3</span></td>
+      <td class="c">22′</td>
+      <td>■ 활동지 1-1, 1-2<br>■ 커리어넷<br>※ 순회하며 막힌 학생에게 ‘막혔을 때 카드’ 제시<br>※ 성별 고정관념 추천 발견 시 칭찬하고 공유</td>
+    </tr>
+  </table>
+  <div class="folio"><span>Ⅳ. 1차시 지도안</span><span>5</span></div>
+</section>
+
+<!-- ============ 7. 1차시 지도안 (2) ============ -->
+<section class="page">
+  <table>
+    <tr><th style="width:11%">단계</th><th style="width:21%">학습 요소</th><th>교수·학습 활동</th><th style="width:9%">시간</th><th style="width:17%">자료(■) 유의점(※)</th></tr>
+    <tr>
+      <td class="c">정리</td>
+      <td>로드맵<br>공유·성찰</td>
+      <td><b>[활동지 1-2 하단] 나의 진로 로드맵</b><br>
+        - AI에게 “지금(중학교) → 고등학교 → 20대에 할 일을 3단계로 정리해 줘” 요청<br>
+        - AI 답을 그대로 베끼지 않고 <u>내가 실제로 할 수 있는 것</u>으로 고쳐 쓰기 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장4</span><br>
+        - 짝과 로드맵 1분 소개 → “멋진 점 1가지” 말해 주기<br>
+        <b>[차시 예고]</b> “다음 시간엔 이 로드맵을 <b>4컷 만화</b>로!”</td>
+      <td class="c">10′</td>
+      <td>■ 활동지 1-2<br>※ 로드맵은 2차시 만화의 시나리오가 됨 — 활동지 회수 금지, 학생 보관</td>
+    </tr>
+  </table>
+
+  <h3>교사 TIP — 이렇게 운영하면 좋아요</h3>
+  <div class="grid2">
+    <div class="box main">
+      <b>💡 AI 에이전트 설명 비유</b>
+      <p class="small" style="color:var(--ink)">“검색은 <b>도서관 색인</b>이고, AI 에이전트는 <b>내 이야기를 듣고 책을 골라 주고 계획까지 세워 주는 사서</b>예요. 다만 이 사서는 가끔 없는 책도 있다고 말해요(할루시네이션). 그래서 꼭 확인해야 해요.”</p>
+    </div>
+    <div class="box acc">
+      <b>⚠ 자주 생기는 상황</b>
+      <ul class="small" style="color:var(--ink)">
+        <li><b>“좋아하는 게 없어요”</b> → “최근 1주일 동안 시간 가는 줄 몰랐던 순간”으로 질문 바꾸기</li>
+        <li><b>유튜버·프로게이머만 나와요</b> → “이 직업과 비슷한 역량을 쓰는 다른 직업 5개”를 추가로 요청</li>
+        <li><b>AI 답이 너무 길어요</b> → 조건에 “3줄 이내, 중학생이 이해할 말로” 추가</li>
+      </ul>
+    </div>
+    <div class="box grn">
+      <b>🧭 사고력 질문 (발문)</b>
+      <ul class="small" style="color:var(--ink)">
+        <li>AI는 왜 이 직업을 추천했을까? 근거는 무엇일까?</li>
+        <li>AI가 모르는 ‘나’는 어떤 모습일까?</li>
+        <li>추천 중 마음이 끌리지 않는 직업은? 이유는?</li>
+      </ul>
+    </div>
+    <div class="box vio">
+      <b>🔒 개인정보 3원칙</b>
+      <ul class="small" style="color:var(--ink)">
+        <li>실명·학교·주소·전화번호 입력 금지</li>
+        <li>가족·친구 정보는 “내 친구 A”처럼 익명화</li>
+        <li>건강·고민 등 민감한 이야기는 AI보다 <b>선생님·상담교사</b>에게</li>
+      </ul>
+    </div>
+  </div>
+  <h3>1차시 과정 중심 평가</h3>
+  <table>
+    <tr><th style="width:24%">평가 요소</th><th>관찰 포인트</th><th style="width:20%">방법</th></tr>
+    <tr><td>프롬프트 설계</td><td>역할·상황·조건을 넣어 질문하고, 답을 보고 다시 질문을 고쳤는가</td><td class="c">관찰·활동지</td></tr>
+    <tr><td>비판적 검증</td><td>AI 추천을 공식 자료와 비교해 다른 점을 1가지 이상 찾았는가</td><td class="c">활동지 1-2</td></tr>
+    <tr><td>자기 이해·계획</td><td>로드맵을 자신의 실제 상황에 맞게 고쳐 썼는가</td><td class="c">활동지·짝 평가</td></tr>
+  </table>
+  <div class="folio"><span>Ⅳ. 1차시 지도안</span><span>6</span></div>
+</section>
+
+<!-- ============ 8. 2차시 지도안 (1) ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅴ</span>2차시 교수·학습 지도안 <span class="tag acc" style="font-size:9pt">활용</span></h2>
+  <table>
+    <tr><th style="width:16%">단원(주제)</th><td colspan="3">나의 진로 4컷 만화 만들기</td></tr>
+    <tr><th>대상</th><td style="width:30%">중학교 2~3학년</td><th style="width:16%">차시</th><td>2/2 (45분)</td></tr>
+    <tr><th>학습 목표</th><td colspan="3">진로 로드맵을 4컷 만화로 표현하고, 생성형 AI 산출물의 저작권·출처 표기 원칙을 지켜 공유할 수 있다.</td></tr>
+    <tr><th>교수·학습 모형</th><td colspan="3">수준별 프로젝트 학습 (기본·응용·심화 선택)</td></tr>
+  </table>
+  <table style="margin-top:3mm">
+    <tr><th style="width:11%">단계</th><th style="width:19%">학습 요소</th><th>교수·학습 활동</th><th style="width:9%">시간</th><th style="width:19%">자료(■) 유의점(※)</th></tr>
+    <tr>
+      <td class="c">도입</td>
+      <td>예시 감상<br>구조 분석</td>
+      <td><b>[예시 만화 감상]</b> 「하늘이의 꿈 찾기」 4컷(p.13)<br>
+        - 각 컷의 역할 찾기: ① 고민(기) ② AI와 대화(승) ③ 검증·발견(전) ④ 미래의 나(결)<br>
+        <b>[활동지 2-1] 콘티 짜기</b> — 1차시 로드맵을 보고 4컷 장면·대사 메모 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장1</span></td>
+      <td class="c">10′</td>
+      <td>■ PPT 8–9<br>■ 활동지 2-1<br>※ 대사는 컷당 1~2줄</td>
+    </tr>
+    <tr>
+      <td class="c">전개</td>
+      <td>수준별<br>만화 제작</td>
+      <td><b>[수준 선택]</b> 학생이 스스로 기본·응용·심화 선택<br>
+        <span class="tag grn">기본</span> 활동지 2-2 4컷 틀에 손그림 + 말풍선 완성 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장2</span><br>
+        <span class="tag acc">응용</span> AI 이미지 생성으로 컷 그림 만들기<br>
+        &nbsp;&nbsp;- <u>캐릭터 고정 문장</u>을 모든 컷 프롬프트 앞에 붙이기<br>
+        &nbsp;&nbsp;&nbsp;&nbsp;예) “단발머리 중학생, 남색 교복, 둥근 얼굴의 귀여운 웹툰 그림체”<br>
+        &nbsp;&nbsp;- 말풍선·글자는 직접 편집 (AI 이미지 속 글자는 깨지기 쉬움)<br>
+        <span class="tag vio">심화</span> 4컷 → 장면 이어 붙이기 → 클로바더빙으로 내레이션·대사 음성 입히기 → 30초 무빙툰<br>
+        <b>[중간 공유]</b> 2컷 완성 시 짝에게 보여 주고 “다음 장면 아이디어” 한 마디 받기 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장3</span></td>
+      <td class="c">25′</td>
+      <td>■ 활동지 2-2<br>■ 미리캔버스, 클로바더빙(마주온 연계)<br>※ 실존 인물·유명 캐릭터 이름을 프롬프트에 넣지 않기<br>※ 기본 완성 후 응용으로 업그레이드 가능</td>
+    </tr>
+  </table>
+  <div class="folio"><span>Ⅴ. 2차시 지도안</span><span>7</span></div>
+</section>
+
+<!-- ============ 9. 2차시 지도안 (2) + 루브릭 ============ -->
+<section class="page">
+  <table>
+    <tr><th style="width:11%">단계</th><th style="width:19%">학습 요소</th><th>교수·학습 활동</th><th style="width:9%">시간</th><th style="width:19%">자료(■) 유의점(※)</th></tr>
+    <tr>
+      <td class="c">정리</td>
+      <td>윤리 점검<br>갤러리 워크<br>성찰</td>
+      <td><b>[AI 윤리·저작권 체크]</b> 활동지 p.16 체크리스트로 내 작품 점검<br>
+        - AI로 만든 그림에 “AI 생성(도구명)” 표기 <span class="stamp" style="width:9mm;height:9mm;font-size:6pt">도장4</span><br>
+        <b>[갤러리 워크]</b> 마주온 보드(또는 교실 벽)에 게시 → 칭찬 스티커 3종 붙이기<br>
+        <b>[성찰]</b> “AI가 도와준 것 / 내가 직접 한 것” 한 줄씩 쓰기<br>
+        <b>[마무리 메시지]</b> “AI는 지도를 그려 주고, 길은 내가 걷는다.”</td>
+      <td class="c">10′</td>
+      <td>■ 체크리스트(p.16)<br>■ 칭찬 스티커<br>※ 친구 작품 무단 캡처·외부 공유 금지</td>
+    </tr>
+  </table>
+
+  <h3>2차시 평가 루브릭</h3>
+  <table>
+    <tr><th style="width:17%">평가 요소</th><th>잘함 (3)</th><th>보통 (2)</th><th>노력 요함 (1)</th></tr>
+    <tr><td class="c">진로 내용 반영</td><td>흥미·강점·로드맵이 4컷 이야기에 구체적으로 드러남</td><td>진로 목표는 드러나나 과정이 일부 생략됨</td><td>진로 내용과 만화의 연결이 약함</td></tr>
+    <tr><td class="c">이야기 구성</td><td>기-승-전-결이 자연스럽고 대사가 간결함</td><td>4컷은 완성했으나 흐름이 일부 어색함</td><td>컷 사이의 연결이 부족함</td></tr>
+    <tr><td class="c">도구 활용</td><td>수준에 맞는 도구를 목적에 맞게 선택·활용함</td><td>도구를 활용했으나 교사 도움이 자주 필요함</td><td>도구 활용이 미흡함</td></tr>
+    <tr><td class="c">AI 윤리</td><td>개인정보 보호·AI 생성 표기·저작권을 모두 지킴</td><td>1가지 항목을 놓침</td><td>2가지 이상 놓침</td></tr>
+  </table>
+  <p class="small">※ ‘노력 요함’ 학생에게는 점수보다 <b>다음 단계 한 가지</b>를 피드백합니다. (예: “3컷에 ‘확인해 보니’ 장면을 넣으면 이야기가 살아나요.”)</p>
+
+  <h3>학교생활기록부 기재 예시 (창체 진로활동)</h3>
+  <div class="box main small" style="color:var(--ink)">
+    ‘AI 에이전트와 함께하는 진로 설계’ 활동에서 역할과 조건을 담은 질문을 스스로 설계하여 자신의 흥미(그림 그리기)와 강점(관찰력)을 정리함. AI가 추천한 직업 정보를 공식 진로 정보 사이트와 비교하여 차이를 찾아내는 등 정보를 비판적으로 검토하는 태도를 보임. 이를 바탕으로 중학교–고등학교–20대 단계별 진로 로드맵을 작성하고, ‘동물 일러스트레이터’라는 꿈을 4컷 만화로 표현하여 학급 갤러리에서 많은 공감을 얻음.
+  </div>
+  <p class="small">※ 실제 기재 시 학생 개별 활동 내용에 맞게 수정하고, 기재요령의 금지 사항(특정 상호·플랫폼명 등)을 확인하세요.</p>
+  <div class="folio"><span>Ⅴ. 2차시 지도안 · 평가</span><span>8</span></div>
+</section>
+
+<!-- ============ 10. 교사 시연 대화 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅵ</span>교사 시연용 — AI 에이전트 진로 설계 대화</h2>
+  <div class="replace">✏ <b>선생님 실제 대화로 교체하는 자리</b> — 아래는 시연용 <b>예시 대화</b>입니다. 선생님이 마주온 AI 에이전트와 직접 나눈 진로 설계 대화를 캡처하거나 옮겨 적어 이 쪽에 넣으면, 학생들에게 “선생님도 해 봤다”는 강력한 모델링이 됩니다. (캡처 시 이름·계정 정보는 가려 주세요.)</div>
+  <div class="chat" style="margin-top:4mm">
+    <div class="msg me"><b class="who">나(학생 하늘)</b>너는 중학생 진로 상담 선생님이야. 나는 중학교 2학년이고 아직 꿈이 없어. 나를 인터뷰해서 어울리는 진로를 같이 찾아 줘. <u>한 번에 질문 하나씩</u> 해 줘.</div>
+    <div class="msg ai"><b class="who">AI 에이전트</b>좋아요! 하나씩 알아볼게요. 😊 첫 번째 질문: 최근에 <b>시간 가는 줄 모르고</b> 했던 일이 있나요?</div>
+    <div class="msg me"><b class="who">나</b>강아지 그림 그리기. 유튜브로 동물 다큐도 자주 봐.</div>
+    <div class="msg ai"><b class="who">AI 에이전트</b>멋져요! 두 번째 질문: 친구들이 <b>“너 이거 잘한다”</b>고 말해 준 적이 있는 건 뭐예요?</div>
+    <div class="msg me"><b class="who">나</b>관찰을 잘한대. 친구 표정 바뀐 것도 금방 알아채.</div>
+    <div class="msg ai"><b class="who">AI 에이전트</b>세 번째: 나중에 일할 때 가장 중요한 건 뭐예요? (돈, 안정, 남을 돕기, 자유, 인정 중에서)</div>
+    <div class="msg me"><b class="who">나</b>남을 돕는 거. 그리고 내가 좋아하는 걸 하고 싶어.</div>
+    <div class="msg ai"><b class="who">AI 에이전트</b>정리해 볼게요.<br>• <b>흥미</b>: 그림, 동물 &nbsp;• <b>강점</b>: 관찰력, 공감 &nbsp;• <b>가치</b>: 남을 돕기<br>이 조합에 어울리는 직업 3가지예요.<br>① <b>동물 일러스트레이터</b> — 동물 도감·그림책 그림 작업<br>② <b>수의사</b> — 동물의 건강을 돌보는 일<br>③ <b>의료 일러스트레이터</b> — 의학 교과서·설명 자료 그림 작업<br>어떤 것이 가장 끌리나요?</div>
+    <div class="msg me"><b class="who">나</b>1번! 그런데 이 직업 진짜 있어? 어떻게 되는지 단계별로 알려 줘.</div>
+    <div class="msg ai"><b class="who">AI 에이전트</b>네, 실제로 활동하는 분야예요. 단, 제 설명은 틀릴 수 있으니 <b>커리어넷 같은 공식 진로 정보</b>로 꼭 확인해 보세요!<br><b>중학교</b>: 매일 동물 크로키 1장, 미술 동아리 · <b>고등학교</b>: 미술·생명과학 과목 선택, 포트폴리오 · <b>20대</b>: 디자인·일러스트 전공 또는 공모전 도전</div>
+  </div>
+  <div class="box acc small" style="margin-top:4mm"><b>시연 포인트</b> ① 첫 문장에 역할·상황·요청 방식을 모두 넣었다 ② AI가 되묻도록 했다 ③ “진짜 있어?”라고 <b>검증</b>을 요구했다 → 활동지에서 학생이 똑같이 따라 하게 합니다.</div>
+  <div class="folio"><span>Ⅵ. 교사 시연 대화 (예시 — 실제 대화로 교체)</span><span>9</span></div>
+</section>
+
+<!-- ============ 11. 프롬프트 카드 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅵ</span>프롬프트 5단계 레시피 카드</h2>
+  <p>모둠별로 인쇄·코팅하여 배부합니다. 앞면은 레시피, 뒷면(오른쪽)은 막혔을 때 쓰는 힌트입니다.</p>
+  <div class="grid2">
+    <div class="box main">
+      <h4 style="font-size:12pt;color:var(--main);margin-bottom:2mm">🍳 앞면 — 좋은 질문 레시피</h4>
+      <div class="step"><div class="n">1</div><div><b>역할 주기</b><br><span class="small">“너는 중학생 진로 상담 선생님이야.”</span></div></div>
+      <div class="step"><div class="n">2</div><div><b>내 상황</b><br><span class="small">“나는 중2이고 그림 그리기를 좋아해.”</span></div></div>
+      <div class="step"><div class="n">3</div><div><b>원하는 것</b><br><span class="small">“나에게 어울리는 직업을 찾고 싶어.”</span></div></div>
+      <div class="step"><div class="n">4</div><div><b>조건</b><br><span class="small">“3개만, 이유와 함께, 중학생이 이해할 말로.”</span></div></div>
+      <div class="step"><div class="n">5</div><div><b>되묻기 요청</b><br><span class="small">“답하기 전에 나에게 질문을 먼저 해 줘.”</span></div></div>
+    </div>
+    <div class="box acc">
+      <h4 style="font-size:12pt;color:#c4650b;margin-bottom:2mm">🆘 뒷면 — 막혔을 때 카드</h4>
+      <ul style="font-size:9.5pt">
+        <li><b>좋아하는 게 없을 때</b><br>“내가 지난주에 한 일들을 말할게. 그중에서 내가 좋아하는 것 같은 걸 찾아 줘.”</li>
+        <li><b>추천이 너무 뻔할 때</b><br>“잘 알려지지 않은 직업으로 3개 더 알려 줘.”</li>
+        <li><b>답이 너무 어려울 때</b><br>“초등학생도 이해하게 3줄로 다시 말해 줘.”</li>
+        <li><b>믿어도 될지 모를 때</b><br>“이 정보를 확인할 수 있는 공식 사이트 종류를 알려 줘.”</li>
+        <li><b>로드맵이 막막할 때</b><br>“이번 주에 바로 해 볼 수 있는 작은 일 1개만 알려 줘.”</li>
+      </ul>
+    </div>
+  </div>
+  <h3>나쁜 질문 vs 좋은 질문</h3>
+  <table>
+    <tr><th style="width:50%">😕 나쁜 질문</th><th>😀 좋은 질문</th></tr>
+    <tr><td>내 꿈 추천해 줘.</td><td>너는 진로 상담 선생님이야. 나는 중2이고 동물과 그림을 좋아해. 어울리는 직업 3개를 이유와 함께 알려 줘. 답하기 전에 나에게 질문을 2개 먼저 해 줘.</td></tr>
+    <tr><td>웹툰 그림 그려 줘.</td><td>단발머리 중학생, 남색 교복, 둥근 얼굴의 귀여운 웹툰 그림체. 책상에서 턱을 괴고 고민하는 장면. 밝은 파스텔 색감. 글자는 넣지 마.</td></tr>
+  </table>
+  <div class="box vio small" style="margin-top:4mm"><b>[심화] 프롬프트는 알고리즘이다</b> — 5단계 레시피는 ‘입력 → 처리 조건 → 출력 형식’을 정하는 일입니다. 심화 학생에게 “나만의 진로 상담 봇 설명서(시스템 프롬프트)”를 5줄로 써 보게 하면 기초 코딩의 순차·조건 개념과 연결됩니다.</div>
+  <div class="folio"><span>Ⅵ. 프롬프트 카드</span><span>10</span></div>
+</section>
+
+<!-- ============ 12. 활동지 1-1 ============ -->
+<section class="page">
+  <div class="ws-head"><h2>활동지 1-1 · 나를 알아보는 AI 인터뷰</h2><div class="who">___학년 ___반 ___번 이름 <span></span></div></div>
+  <div class="box main small" style="color:var(--ink)"><b>미션</b> 마주온 AI 에이전트에게 나를 인터뷰해 달라고 요청하고, 대화에서 찾은 나의 키워드를 기록해요. <b>이름·학교·연락처는 절대 입력하지 않아요!</b></div>
+  <h3>STEP 1. 첫 질문(프롬프트) 만들기 <span class="small">— 레시피 5단계를 모두 넣어 보세요</span></h3>
+  <table>
+    <tr><th style="width:22%">① 역할</th><td><div class="write"></div></td></tr>
+    <tr><th>② 내 상황</th><td><div class="write"></div></td></tr>
+    <tr><th>③ 원하는 것</th><td><div class="write"></div></td></tr>
+    <tr><th>④ 조건</th><td><div class="write"></div></td></tr>
+    <tr><th>⑤ 되묻기 요청</th><td><div class="write"></div></td></tr>
+  </table>
+  <h3>STEP 2. AI 인터뷰에서 찾은 나의 키워드</h3>
+  <div class="grid3">
+    <div class="box grn"><b>💚 흥미</b> <span class="small">시간 가는 줄 모르는 것</span><div class="write"></div><div class="write"></div></div>
+    <div class="box acc"><b>💪 강점</b> <span class="small">남들이 잘한다고 하는 것</span><div class="write"></div><div class="write"></div></div>
+    <div class="box vio"><b>⭐ 가치</b> <span class="small">일할 때 가장 중요한 것</span><div class="write"></div><div class="write"></div></div>
+  </div>
+  <div style="text-align:right;margin-top:1mm"><span class="stamp">미션1<br>도장</span></div>
+  <h3>STEP 3. AI가 추천한 직업 3가지</h3>
+  <table>
+    <tr><th style="width:7%">번호</th><th style="width:28%">직업 이름</th><th>AI가 말한 추천 이유</th><th style="width:16%">끌림 정도</th></tr>
+    <tr><td class="c">1</td><td></td><td style="height:11mm"></td><td class="c">☆☆☆☆☆</td></tr>
+    <tr><td class="c">2</td><td></td><td style="height:11mm"></td><td class="c">☆☆☆☆☆</td></tr>
+    <tr><td class="c">3</td><td></td><td style="height:11mm"></td><td class="c">☆☆☆☆☆</td></tr>
+  </table>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2mm">
+    <p class="small" style="margin:0">💭 AI가 나에 대해 <b>모르는 점</b>은 무엇일까요? <span style="display:inline-block;border-bottom:1px dashed #9aa5b8;width:85mm"></span></p>
+    <span class="stamp">미션2<br>도장</span>
+  </div>
+  <div class="folio"><span>Ⅶ. 학생 활동지</span><span>11</span></div>
+</section>
+
+<!-- ============ 13. 활동지 1-2 ============ -->
+<section class="page">
+  <div class="ws-head"><h2>활동지 1-2 · AI 팩트체크 &amp; 나의 진로 로드맵</h2><div class="who">이름 <span></span></div></div>
+  <h3 style="margin-top:0">STEP 4. AI 팩트체크 🔍 — AI도 틀릴 수 있어요!</h3>
+  <p class="small">추천 직업 중 1개를 골라, 공식 진로 정보 사이트(예: 커리어넷)에서 확인해 보세요.</p>
+  <table>
+    <tr><th style="width:22%">확인할 직업</th><td colspan="2"><div class="write" style="height:6mm"></div></td></tr>
+    <tr><th></th><th>AI가 말한 내용</th><th>공식 자료에서 확인한 내용</th></tr>
+    <tr><th>하는 일</th><td style="height:14mm"></td><td></td></tr>
+    <tr><th>필요한 능력</th><td style="height:14mm"></td><td></td></tr>
+    <tr><th>되는 방법</th><td style="height:14mm"></td><td></td></tr>
+    <tr><th>다른 점 / 새로 안 점</th><td colspan="2" style="height:12mm"></td></tr>
+  </table>
+  <div style="text-align:right;margin-top:1mm"><span class="stamp">미션3<br>도장</span></div>
+  <h3>STEP 5. 나의 진로 로드맵 🗺 <span class="small">— AI 답을 내 상황에 맞게 고쳐 써요</span></h3>
+  <svg viewBox="0 0 620 70" style="width:100%">
+    <path d="M20 50 Q160 0 310 40 T600 20" stroke="#f08a24" stroke-width="4" fill="none" stroke-dasharray="9 7"/>
+    <g font-family="Noto Sans KR" font-size="13" font-weight="700">
+      <circle cx="40" cy="44" r="12" fill="#2e8b57"/><text x="40" y="49" fill="#fff" text-anchor="middle">1</text>
+      <circle cx="310" cy="40" r="12" fill="#f08a24"/><text x="310" y="45" fill="#fff" text-anchor="middle">2</text>
+      <circle cx="590" cy="22" r="12" fill="#6c4fb3"/><text x="590" y="27" fill="#fff" text-anchor="middle">3</text>
+    </g>
+  </svg>
+  <div class="grid3">
+    <div class="box grn"><b>지금 · 중학교</b><div class="small">이번 달 바로 할 일</div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+    <div class="box acc"><b>고등학교</b><div class="small">선택할 과목·활동</div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+    <div class="box vio"><b>20대 · 미래의 나</b><div class="small">하고 있을 일</div><div class="write"></div><div class="write"></div><div class="write"></div></div>
+  </div>
+  <div class="box main" style="margin-top:3mm">
+    <b>나의 진로 한 문장</b> <span class="small">“나는 ______을 좋아하고 ______을 잘하는, ______ 하는 사람이 될 거야.”</span>
+    <div class="write"></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2mm">
+    <p class="small" style="margin:0">👫 짝이 말해 준 내 로드맵의 멋진 점: <span style="display:inline-block;border-bottom:1px dashed #9aa5b8;width:80mm"></span></p>
+    <span class="stamp">미션4<br>도장</span>
+  </div>
+  <div class="folio"><span>Ⅶ. 학생 활동지</span><span>12</span></div>
+</section>
+
+<!-- ============ 14. 예시 만화 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅶ</span>[예시] 진로 4컷 만화 「하늘이의 꿈 찾기」</h2>
+  <p class="small">교사 시연 대화(p.9)를 4컷으로 옮긴 예시입니다. 2차시 도입에서 보여 주고 <b>각 컷의 역할(기·승·전·결)</b>을 찾게 하세요. (캐릭터·그림: 개발자 자체 제작)</p>
+  <div class="comic">
+    <!-- 컷1 -->
+    <div>
+      <svg viewBox="0 0 300 240">
+        <rect width="300" height="240" fill="#f4f7fb"/>
+        <rect x="0" y="170" width="300" height="70" fill="#e1d3bf"/>
+        <rect x="150" y="150" width="140" height="14" fill="#a07850"/>
+        <rect x="160" y="164" width="10" height="60" fill="#8a6440"/><rect x="270" y="164" width="10" height="60" fill="#8a6440"/>
+        <rect x="190" y="120" width="70" height="30" fill="#fff" stroke="#1d2433"/>
+        <text x="225" y="140" text-anchor="middle" font-size="11" font-family="Noto Sans KR">진로 조사서</text>
+        <use href="#kid-body" x="40" y="80" width="110" height="176"/>
+        <use href="#face-worry" x="40" y="80" width="110" height="176"/>
+        <rect x="12" y="10" width="190" height="56" rx="16" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <path d="M80 64 L92 86 L100 64 Z" fill="#fff" stroke="#1d2433" stroke-width="2"/><rect x="81" y="60" width="18" height="6" fill="#fff"/>
+        <text x="107" y="34" text-anchor="middle" font-size="14" font-family="Gaegu" font-weight="700">장래 희망 칸… 뭐라고 쓰지?</text>
+        <text x="107" y="54" text-anchor="middle" font-size="14" font-family="Gaegu" font-weight="700">난 잘하는 게 없는데…</text>
+        <text x="250" y="40" font-size="30" fill="#5a6478">?</text><text x="270" y="70" font-size="22" fill="#5a6478">?</text>
+        <rect x="0" y="0" width="34" height="22" fill="#1d2433"/><text x="17" y="16" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Noto Sans KR">1</text>
+      </svg>
+      <div class="panel-cap">기 · 고민의 시작</div>
+    </div>
+    <!-- 컷2 -->
+    <div>
+      <svg viewBox="0 0 300 240">
+        <rect width="300" height="240" fill="#eef8fb"/>
+        <rect x="150" y="70" width="140" height="120" rx="8" fill="#1d2433"/>
+        <rect x="158" y="78" width="124" height="100" rx="4" fill="#e9fbff"/>
+        <text x="220" y="92" text-anchor="middle" font-size="8.5" font-family="Noto Sans KR" fill="#1f6f8b" font-weight="700">마주온 AI 에이전트</text>
+        <use href="#bot" x="190" y="96" width="60" height="78"/>
+        <use href="#kid-body" x="20" y="80" width="110" height="176"/>
+        <use href="#face-curious" x="20" y="80" width="110" height="176"/>
+        <rect x="10" y="10" width="150" height="56" rx="16" fill="#fff4e6" stroke="#1d2433" stroke-width="2"/>
+        <path d="M60 64 L66 84 L78 64 Z" fill="#fff4e6" stroke="#1d2433" stroke-width="2"/><rect x="59" y="60" width="20" height="6" fill="#fff4e6"/>
+        <text x="85" y="34" text-anchor="middle" font-size="13" font-family="Gaegu" font-weight="700">나를 인터뷰해 줘!</text>
+        <text x="85" y="53" text-anchor="middle" font-size="13" font-family="Gaegu" font-weight="700">질문은 하나씩!</text>
+        <rect x="170" y="8" width="124" height="52" rx="16" fill="#e3f1f6" stroke="#1d2433" stroke-width="2"/>
+        <path d="M232 58 L236 72 L246 58 Z" fill="#e3f1f6" stroke="#1d2433" stroke-width="2"/><rect x="231" y="54" width="16" height="6" fill="#e3f1f6"/>
+        <text x="232" y="29" text-anchor="middle" font-size="12" font-family="Gaegu" font-weight="700">시간 가는 줄 몰랐던</text>
+        <text x="232" y="47" text-anchor="middle" font-size="12" font-family="Gaegu" font-weight="700">일이 뭐였어?</text>
+        <rect x="0" y="0" width="34" height="22" fill="#1d2433"/><text x="17" y="16" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Noto Sans KR">2</text>
+      </svg>
+      <div class="panel-cap">승 · AI 에이전트와 대화</div>
+    </div>
+    <!-- 컷3 -->
+    <div>
+      <svg viewBox="0 0 300 240">
+        <rect width="300" height="240" fill="#fff8ef"/>
+        <g font-family="Noto Sans KR" font-size="11">
+          <rect x="16" y="18" width="128" height="26" rx="13" fill="#fff" stroke="#f08a24" stroke-width="2"/><text x="80" y="36" text-anchor="middle">🎨 동물 일러스트레이터</text>
+          <rect x="16" y="50" width="128" height="26" rx="13" fill="#fff" stroke="#9aa5b8"/><text x="80" y="68" text-anchor="middle" fill="#5a6478">🐶 수의사</text>
+          <rect x="16" y="82" width="128" height="26" rx="13" fill="#fff" stroke="#9aa5b8"/><text x="80" y="100" text-anchor="middle" fill="#5a6478">📘 의료 일러스트레이터</text>
+        </g>
+        <rect x="168" y="20" width="118" height="80" rx="6" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <rect x="168" y="20" width="118" height="16" rx="6" fill="#2e8b57"/>
+        <text x="227" y="32" text-anchor="middle" font-size="9" fill="#fff" font-family="Noto Sans KR" font-weight="700">공식 진로 정보</text>
+        <rect x="178" y="44" width="80" height="6" fill="#cfd6e2"/><rect x="178" y="56" width="96" height="6" fill="#cfd6e2"/><rect x="178" y="68" width="70" height="6" fill="#cfd6e2"/>
+        <text x="262" y="92" font-size="22" fill="#2e8b57" font-weight="900">✔</text>
+        <circle cx="196" cy="128" r="22" fill="none" stroke="#1d2433" stroke-width="5"/>
+        <line x1="212" y1="144" x2="234" y2="166" stroke="#1d2433" stroke-width="7" stroke-linecap="round"/>
+        <use href="#kid-body" x="40" y="104" width="90" height="144"/>
+        <use href="#face-happy" x="40" y="104" width="90" height="144"/>
+        <rect x="140" y="176" width="152" height="54" rx="16" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <path d="M142 196 L118 192 L142 210 Z" fill="#fff" stroke="#1d2433" stroke-width="2"/><rect x="139" y="194" width="6" height="14" fill="#fff"/>
+        <text x="216" y="199" text-anchor="middle" font-size="13" font-family="Gaegu" font-weight="700">진짜 있는 직업이네!</text>
+        <text x="216" y="218" text-anchor="middle" font-size="13" font-family="Gaegu" font-weight="700">직접 확인해 봤어 👀</text>
+        <rect x="0" y="0" width="34" height="22" fill="#1d2433"/><text x="17" y="16" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Noto Sans KR">3</text>
+      </svg>
+      <div class="panel-cap">전 · 추천과 팩트체크</div>
+    </div>
+    <!-- 컷4 -->
+    <div>
+      <svg viewBox="0 0 300 240">
+        <rect width="300" height="240" fill="#f3efff"/>
+        <circle cx="260" cy="40" r="22" fill="#ffd36b"/>
+        <rect x="170" y="70" width="110" height="140" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <line x1="200" y1="210" x2="190" y2="236" stroke="#8a6440" stroke-width="4"/><line x1="250" y1="210" x2="260" y2="236" stroke="#8a6440" stroke-width="4"/>
+        <g transform="translate(190 100)">
+          <ellipse cx="36" cy="62" rx="30" ry="22" fill="#f4c27a" stroke="#1d2433" stroke-width="2"/>
+          <circle cx="36" cy="30" r="22" fill="#f4c27a" stroke="#1d2433" stroke-width="2"/>
+          <ellipse cx="17" cy="16" rx="8" ry="14" fill="#b07c3c" stroke="#1d2433" stroke-width="1.5" transform="rotate(-20 17 16)"/>
+          <ellipse cx="55" cy="16" rx="8" ry="14" fill="#b07c3c" stroke="#1d2433" stroke-width="1.5" transform="rotate(20 55 16)"/>
+          <circle cx="29" cy="28" r="2.5"/><circle cx="43" cy="28" r="2.5"/><ellipse cx="36" cy="37" rx="4" ry="3"/>
+        </g>
+        <use href="#adult-body" x="20" y="74" width="110" height="187"/>
+        <use href="#face-happy" x="20" y="74" width="110" height="176"/>
+        <line x1="118" y1="170" x2="168" y2="140" stroke="#1d2433" stroke-width="3"/>
+        <rect x="10" y="8" width="200" height="58" rx="16" fill="#fff" stroke="#1d2433" stroke-width="2"/>
+        <path d="M70 64 L74 82 L88 64 Z" fill="#fff" stroke="#1d2433" stroke-width="2"/><rect x="69" y="60" width="20" height="6" fill="#fff"/>
+        <text x="110" y="32" text-anchor="middle" font-size="13" font-family="Gaegu" font-weight="700">AI는 지도를 그려 줬고,</text>
+        <text x="110" y="52" text-anchor="middle" font-size="13" font-family="Gaegu" font-weight="700">길은 내가 걸어왔지! ✨</text>
+        <rect x="176" y="214" width="116" height="20" rx="4" fill="#6c4fb3"/>
+        <text x="234" y="228" text-anchor="middle" font-size="10" fill="#fff" font-family="Noto Sans KR" font-weight="700">15년 후, 그림책 작업실</text>
+        <rect x="0" y="0" width="34" height="22" fill="#1d2433"/><text x="17" y="16" text-anchor="middle" fill="#fff" font-size="12" font-weight="700" font-family="Noto Sans KR">4</text>
+      </svg>
+      <div class="panel-cap">결 · 꿈을 이룬 미래의 나</div>
+    </div>
+  </div>
+  <div class="box acc small" style="margin-top:3mm"><b>만화 구조 분석 발문</b> — “1컷에서 하늘이의 표정은? 4컷에서는?” “3컷에 돋보기가 있는 이유는?” → 표정 변화(감정 곡선)와 <b>검증 장면</b>이 이야기의 핵심임을 발견하게 합니다.</div>
+  <div class="folio"><span>Ⅶ. 예시 만화</span><span>13</span></div>
+</section>
+
+<!-- ============ 15. 활동지 2-1 콘티 ============ -->
+<section class="page">
+  <div class="ws-head"><h2>활동지 2-1 · 내 진로 만화 콘티 짜기</h2><div class="who">이름 <span></span></div></div>
+  <div class="box main small" style="color:var(--ink)"><b>미션</b> 활동지 1-2의 로드맵을 보고, 4컷의 장면과 대사를 먼저 글로 설계해요. 그림 실력보다 <b>이야기</b>가 중요해요!</div>
+  <table style="margin-top:3mm">
+    <tr><th style="width:13%">컷</th><th style="width:20%">역할</th><th>장면 (누가, 어디서, 무엇을)</th><th style="width:32%">대사 · 말풍선 (1~2줄)</th></tr>
+    <tr><td class="c"><b>1</b></td><td class="c small">기 · 고민<br>“처음의 나”</td><td style="height:28mm"></td><td></td></tr>
+    <tr><td class="c"><b>2</b></td><td class="c small">승 · AI와 대화<br>“나를 발견”</td><td style="height:28mm"></td><td></td></tr>
+    <tr><td class="c"><b>3</b></td><td class="c small">전 · 확인·도전<br>“팩트체크/노력”</td><td style="height:28mm"></td><td></td></tr>
+    <tr><td class="c"><b>4</b></td><td class="c small">결 · 미래의 나<br>“꿈을 이룬 장면”</td><td style="height:28mm"></td><td></td></tr>
+  </table>
+  <h3>나의 주인공 캐릭터 설정</h3>
+  <div class="grid2">
+    <table>
+      <tr><th style="width:35%">머리 모양</th><td></td></tr>
+      <tr><th>옷 · 색깔</th><td></td></tr>
+      <tr><th>특징 소품</th><td></td></tr>
+    </table>
+    <div class="box acc small" style="margin:0;color:var(--ink)"><b>[응용] 캐릭터 고정 문장</b><br>AI 이미지 생성 시 모든 컷 프롬프트 앞에 붙여요.<div class="write"></div><div class="write"></div><span class="small">예) “단발머리 중학생, 남색 교복, 둥근 얼굴, 귀여운 웹툰 그림체, 글자 없음”</span></div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3mm">
+    <div class="small">내가 고른 수준: &nbsp;□ 🌱 기본 &nbsp;&nbsp;□ 🔥 응용 &nbsp;&nbsp;□ 🚀 심화</div>
+    <span class="stamp">미션1<br>도장</span>
+  </div>
+  <div class="folio"><span>Ⅶ. 학생 활동지</span><span>14</span></div>
+</section>
+
+<!-- ============ 16. 활동지 2-2 4컷 템플릿 ============ -->
+<section class="page">
+  <div class="ws-head"><h2>활동지 2-2 · 나의 진로 4컷 만화</h2><div class="who">제목 <span style="width:50mm"></span> &nbsp;이름 <span></span></div></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:4mm">
+    <div style="border:2.5px solid var(--ink);height:88mm;position:relative"><span style="position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;padding:0 2.5mm">1</span><span class="small" style="position:absolute;right:2mm;bottom:1mm">기 · 고민</span></div>
+    <div style="border:2.5px solid var(--ink);height:88mm;position:relative"><span style="position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;padding:0 2.5mm">2</span><span class="small" style="position:absolute;right:2mm;bottom:1mm">승 · AI와 대화</span></div>
+    <div style="border:2.5px solid var(--ink);height:88mm;position:relative"><span style="position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;padding:0 2.5mm">3</span><span class="small" style="position:absolute;right:2mm;bottom:1mm">전 · 확인·도전</span></div>
+    <div style="border:2.5px solid var(--ink);height:88mm;position:relative"><span style="position:absolute;left:0;top:0;background:var(--ink);color:#fff;font-weight:700;padding:0 2.5mm">4</span><span class="small" style="position:absolute;right:2mm;bottom:1mm">결 · 미래의 나</span></div>
+  </div>
+  <div class="grid3" style="margin-top:4mm">
+    <div class="lvl b small" style="color:var(--ink)"><b>🌱 기본 미션</b><br>4컷 모두 그리고 말풍선 채우기. 막대 인간도 OK!</div>
+    <div class="lvl a small" style="color:var(--ink)"><b>🔥 응용 미션</b><br>AI 이미지로 컷을 만들고 출력해 붙이기. 아래에 “AI 생성(도구명)” 표기!</div>
+    <div class="lvl d small" style="color:var(--ink)"><b>🚀 심화 미션</b><br>AI 음성으로 대사를 입힌 30초 무빙툰 → 마주온 보드 공유</div>
+  </div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:3mm">
+    <div class="small">AI 생성 표기: <span style="display:inline-block;border-bottom:1px solid var(--ink);width:70mm"></span></div>
+    <div style="display:flex;gap:2mm"><span class="stamp">미션2<br>도장</span><span class="stamp">미션3<br>도장</span></div>
+  </div>
+  <div class="folio"><span>Ⅶ. 학생 활동지</span><span>15</span></div>
+</section>
+
+<!-- ============ 17. 윤리 체크 + 성찰 ============ -->
+<section class="page">
+  <div class="ws-head"><h2>AI 윤리·저작권 체크 &amp; 나의 성찰</h2><div class="who">이름 <span></span></div></div>
+  <h3 style="margin-top:0">✅ 공유하기 전 체크리스트</h3>
+  <table class="check">
+    <tr><th>☐</th><th>점검 항목</th><th style="width:30%">왜 중요할까?</th></tr>
+    <tr><td>☐</td><td>AI에게 내 이름·학교·연락처·사진을 입력하지 않았다.</td><td class="small">개인정보는 한 번 입력하면 되돌리기 어려워요.</td></tr>
+    <tr><td>☐</td><td>AI가 알려 준 직업 정보를 공식 자료로 확인했다.</td><td class="small">AI는 그럴듯한 거짓말(할루시네이션)을 할 수 있어요.</td></tr>
+    <tr><td>☐</td><td>AI로 만든 그림·음성에 “AI 생성(도구명)”이라고 표기했다.</td><td class="small">보는 사람이 정확히 알 권리가 있어요.</td></tr>
+    <tr><td>☐</td><td>유명 웹툰 캐릭터·연예인·실존 인물을 따라 만들지 않았다.</td><td class="small">저작권·초상권을 침해할 수 있어요.</td></tr>
+    <tr><td>☐</td><td>AI 추천에 “남자는/여자는 ~” 같은 고정관념이 있는지 살펴봤다.</td><td class="small">AI도 데이터 속 편견을 배워요.</td></tr>
+    <tr><td>☐</td><td>친구 작품을 허락 없이 캡처하거나 외부에 올리지 않았다.</td><td class="small">친구의 창작물도 저작물이에요.</td></tr>
+  </table>
+  <div style="text-align:right;margin-top:1mm"><span class="stamp">미션4<br>도장</span></div>
+  <h3>🪞 나의 성찰</h3>
+  <div class="grid2">
+    <div class="box main"><b>AI가 도와준 것</b><div class="write"></div><div class="write"></div></div>
+    <div class="box acc"><b>내가 직접 한 것 · 결정한 것</b><div class="write"></div><div class="write"></div></div>
+  </div>
+  <h3>⭐ 자기 평가 · 동료 평가</h3>
+  <table>
+    <tr><th>항목</th><th style="width:22%">자기 평가</th><th style="width:22%">친구 평가</th></tr>
+    <tr><td>나에게 맞는 질문(프롬프트)을 만들었다.</td><td class="c">😀 🙂 😐</td><td class="c">😀 🙂 😐</td></tr>
+    <tr><td>AI 정보를 그대로 믿지 않고 확인했다.</td><td class="c">😀 🙂 😐</td><td class="c">😀 🙂 😐</td></tr>
+    <tr><td>나의 꿈이 만화에 잘 드러났다.</td><td class="c">😀 🙂 😐</td><td class="c">😀 🙂 😐</td></tr>
+    <tr><td>AI 윤리·저작권 약속을 지켰다.</td><td class="c">😀 🙂 😐</td><td class="c">😀 🙂 😐</td></tr>
+  </table>
+  <div class="box grn" style="margin-top:3mm"><b>갤러리 워크에서 받은 칭찬 스티커</b> &nbsp; 📖 이야기가 좋아요 ___개 &nbsp; 🎨 그림이 좋아요 ___개 &nbsp; ✨ 꿈이 멋져요 ___개</div>
+  <div class="folio"><span>Ⅷ. AI 윤리 · 성찰</span><span>16</span></div>
+</section>
+
+<!-- ============ 18. PPT 구성안 + 참고 ============ -->
+<section class="page">
+  <h2 class="sec"><span class="num">Ⅸ</span>수업 PPT 구성안 (12장) · 참고자료</h2>
+  <div class="grid3" style="gap:2.5mm">
+    <div class="slide dark"><div class="st">마주온 AI 에이전트와 함께 그리는 나의 미래</div>1차시 · AI와 진로 설계하기<span class="sn">1</span></div>
+    <div class="slide"><div class="st">3초 게임!</div>“10년 뒤 나는 어디서 무엇을?”<br>— 답하기 어려운 이유는?<span class="sn">2</span></div>
+    <div class="slide"><div class="st">검색 vs AI 에이전트</div>링크 목록 ↔ 되묻고·정리하고·다음 단계를 제안<br>(교사 시연)<span class="sn">3</span></div>
+    <div class="slide"><div class="st">AI 에이전트란?</div>목표를 받아 여러 단계를 스스로 이어 가며 돕는 AI<br>비유: 계획까지 세워 주는 사서<span class="sn">4</span></div>
+    <div class="slide"><div class="st">프롬프트 5단계 레시피</div>역할 · 상황 · 원하는 것 · 조건 · 되묻기<br>나쁜 질문 vs 좋은 질문<span class="sn">5</span></div>
+    <div class="slide"><div class="st">약속! 개인정보 3원칙</div>실명·학교·연락처 ✕ / 익명화 / 고민은 선생님께<span class="sn">6</span></div>
+    <div class="slide"><div class="st">미션: AI 인터뷰 → 팩트체크 → 로드맵</div>활동지 1-1, 1-2 · 미션 도장 4개 모으기<span class="sn">7</span></div>
+    <div class="slide dark"><div class="st">2차시 · 나의 진로 4컷 만화</div>“AI는 지도를 그려 주고, 길은 내가 걷는다”<span class="sn">8</span></div>
+    <div class="slide"><div class="st">예시 만화 감상</div>「하늘이의 꿈 찾기」<br>기 · 승 · 전 · 결 찾기<span class="sn">9</span></div>
+    <div class="slide"><div class="st">수준을 골라요</div>🌱 기본 손그림 / 🔥 응용 AI 이미지 / 🚀 심화 AI 더빙 무빙툰<span class="sn">10</span></div>
+    <div class="slide"><div class="st">캐릭터 고정 문장 & AI 생성 표기</div>모든 컷 앞에 같은 묘사 · 글자는 직접 편집 · 출처 표기<span class="sn">11</span></div>
+    <div class="slide"><div class="st">갤러리 워크 & 성찰</div>칭찬 스티커 3종 · “AI가 도와준 것 / 내가 한 것”<span class="sn">12</span></div>
+  </div>
+  <h3>참고자료 및 저작권 안내</h3>
+  <table style="font-size:8.8pt">
+    <tr><th style="width:28%">구분</th><th>내용</th></tr>
+    <tr><td class="c">플랫폼·도구</td><td>충청남도교육청 마주온(ai.cne.go.kr) 및 연계 도구(미리캔버스, 클로바더빙, 퀴즈앤 등) — 각 서비스 이용약관·연령 기준 준수</td></tr>
+    <tr><td class="c">진로 정보 검증</td><td>커리어넷(교육부·한국직업능력연구원), 워크넷 직업·학과 정보 등 공신력 있는 진로 정보 사이트</td></tr>
+    <tr><td class="c">교육과정</td><td>2022 개정 교육과정 정보·미술·국어 성취기준, 창의적 체험활동 진로활동, 초·중등 인공지능교육 내용체계(충남형)</td></tr>
+    <tr><td class="c">삽화·캐릭터</td><td>본 자료의 캐릭터(하늘, 마주봇)와 만화·도식은 개발자가 직접 제작한 창작물로 교육 목적 자유 이용 가능</td></tr>
+    <tr><td class="c">글꼴</td><td>Noto Sans KR, Gaegu (SIL Open Font License)</td></tr>
+    <tr><td class="c">학생 산출물</td><td>AI 생성물은 도구명을 표기하고, 외부 공개 시 학생·보호자 동의를 받아 이름 등 개인정보를 가림</td></tr>
+  </table>
+  <div class="box acc small" style="margin-top:3mm">※ 마주온 메뉴 위치·도구 구성은 플랫폼 업데이트에 따라 달라질 수 있으므로, 수업 전 교사 계정으로 실제 화면을 확인하고 PPT 3번 슬라이드에 캡처를 넣어 주세요.</div>
+  <div class="folio"><span>Ⅸ. PPT 구성안 · 참고자료</span><span>17</span></div>
+</section>
+
+</body>
+</html>
